@@ -1,4 +1,5 @@
-primaryColor = "#171923"
-backgraundColor = "#343A40"
-secondaryBacckgroundColor = "#D4AF37"
-textcolor = "#F1F3F5"
+[theme]
+primaryColor = "#D4AF37"
+backgroundColor = "#171923"
+secondaryBackgroundColor = "#343A40"
+textColor = "#F1F3F5"
