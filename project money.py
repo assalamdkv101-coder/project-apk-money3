@@ -231,17 +231,26 @@ if halaman == "Dashboard":
 # 2. PEMASUKAN
 # =====================================
 
+
+# =====================================
+# 2. PEMASUKAN
+# =====================================
+
 elif halaman == "Pemasukan":
 
     st.title("📥 Catat Pemasukan")
 
-    st.write("Masukkan uang yang kamu terima.")
+    st.caption("Kelola dan catat setiap pemasukan keuanganmu.")
+
+    st.divider()
 
     with st.form("form_pemasukan", clear_on_submit=True):
 
+        st.subheader("Informasi Pemasukan")
+
         nama = st.text_input(
             "Nama pemasukan",
-          
+            placeholder="Contoh: Uang saku bulanan"
         )
 
         kategori = st.selectbox(
@@ -267,8 +276,11 @@ elif halaman == "Pemasukan":
             value=date.today()
         )
 
+        st.divider()
+
         kirim = st.form_submit_button(
             "💾 Simpan Pemasukan",
+            type="primary",
             use_container_width=True
         )
 
@@ -292,6 +304,7 @@ elif halaman == "Pemasukan":
 
                 st.success("Pemasukan berhasil disimpan!")
                 st.rerun()
+
 
 
 # =====================================
