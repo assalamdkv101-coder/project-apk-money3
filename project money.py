@@ -231,6 +231,79 @@ if halaman == "Dashboard":
 # 2. PEMASUKAN
 # =====================================
 
+# =====================================
+# 2. PEMASUKAN
+# =====================================
+
+elif halaman == "Pemasukan":
+
+    st.title("📥 Catat Pemasukan")
+
+    st.caption("Kelola dan catat setiap pemasukan keuanganmu.")
+
+    st.divider()
+
+    with st.form("form_pemasukan", clear_on_submit=True):
+
+        st.subheader("Informasi Pemasukan")
+
+        nama = st.text_input(
+            "Nama pemasukan",
+            placeholder="Contoh: Uang saku bulanan"
+        )
+
+        kategori = st.selectbox(
+            "Sumber pemasukan",
+            [
+                "KIPK",
+                "Uang saku",
+                "Gaji",
+                "Hadiah",
+                "Usaha",
+                "Lainnya"
+            ]
+        )
+
+        jumlah = st.number_input(
+            "Jumlah (Rp)",
+            min_value=0,
+            step=1000
+        )
+
+        tanggal = st.date_input(
+            "Tanggal",
+            value=date.today()
+        )
+
+        st.divider()
+
+        kirim = st.form_submit_button(
+            "💾 Simpan Pemasukan",
+            type="primary",
+            use_container_width=True
+        )
+
+        if kirim:
+
+            if nama.strip() == "":
+                st.error("Nama pemasukan belum diisi.")
+
+            elif jumlah <= 0:
+                st.error("Jumlah harus lebih dari 0.")
+
+            else:
+
+                tambah_transaksi(
+                    "Pemasukan",
+                    nama.strip(),
+                    kategori,
+                    int(jumlah),
+                    tanggal
+                )
+
+                st.success("Pemasukan berhasil disimpan!")
+                st.rerun()
+
 
 # =====================================
 # 2. PEMASUKAN
